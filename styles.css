@@ -1,16 +1,16 @@
 /* ====== Basis ====== */
 :root{
   /* Lernende dürfen hier ändern (nur diese 6 Zeilen reichen) */
-  --accent: #3b82f6;    /* Akzentfarbe */
-  --ok: #ffff0031;        /* Erfolg (OK) */
-  --bad: blue;       /* Fehler (Error) */
-  --bg: #0b1220;        /* Hintergrund */
+  --accent:#4f8cff;    /* Akzentfarbe */
+  --ok:#3bb273;        /* Erfolg (OK) */
+  --bad: #d64545;  /* Fehler (Error) */
+  --bg: #1f2a3a;         /* Hintergrund */
   --card: #111a2b;      /* Kartenfläche */
   --text: #e5e7eb;      /* Haupttext */
 
   --muted: #9ca3af;     /* Sekundärtext */
   --ring: color-mix(in srgb, var(--accent) 60%, white 40%); /* Fokus-Ring */
-  --shadow: 0 10px 30px rgba(0,0,0,.35);                   /* Schatten */
+  --shadow: 0 10px 30px rgba(35, 16, 88, 0.35);                   /* Schatten */
 
   --r: 16px;            /* Eckenradius */
   --t: 180ms;           /* Transition-Zeit */
@@ -35,8 +35,8 @@ body{
 .card{
   min-width: 560px;
   max-width: 100%;
-  background: color-mix(in srgb, var(--card) 90%, black 10%);
-  border: 1px solid rgba(255,255,255,.08);
+  background: color-mix(in srgb, var(--card) 90%, rgb(193, 23, 23) 10%);
+  border: 1px solid rgba(220, 16, 16, 0.14);
   border-radius: var(--r);
   box-shadow: var(--shadow);
   padding: 20px;
@@ -135,6 +135,10 @@ input:focus, textarea:focus{
 
 /* ====== Loading-State (wird per JS gesetzt) ====== */
 .btn.is-loading .btn__label{ opacity: .7; }
+.btn.is-loading{
+  cursor: progress;
+  background: color-mix(in srgb, var(--accent) 10%, rgba(255,255,255,.06));
+}
 .btn__spinner{
   width: 14px;
   height: 14px;
@@ -164,17 +168,20 @@ input:focus, textarea:focus{
   color: var(--muted);
 
   /* hier ist eine bewusste Mikro-Animation */
-  transition: border-color var(--t) var(--ease),
-              background var(--t) var(--ease),
-              color var(--t) var(--ease),
+  transition: border-color var(--t) var(--ease);
+              background var(--t) var(--ease);
+              color var(--t) var(--ease);
               transform var(--t) var(--ease);
+              opacity: 0.85;
 }
 
 .status.is-ok{
   border-color: color-mix(in srgb, var(--ok) 60%, white 10%);
   background: color-mix(in srgb, var(--ok) 12%, transparent);
   color: color-mix(in srgb, var(--ok) 70%, white 30%);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--ok) 20%, transparent);
+  opacity: 1;
 }
 
 .status.is-bad{
@@ -182,6 +189,7 @@ input:focus, textarea:focus{
   background: color-mix(in srgb, var(--bad) 12%, transparent);
   color: color-mix(in srgb, var(--bad) 70%, white 30%);
   transform: translateY(-1px);
+  opacity: 1;
 }
 
 /* Optional: „Wackeln“ bei Fehler (kann man an-/abschalten) */
@@ -191,11 +199,11 @@ input:focus, textarea:focus{
 
 @keyframes shake{
   0%{ transform: translateX(0); }
-  30%{ transform: translateX(-6px); }
-  60%{ transform: translateX(6px); }
+  25%{ transform: translateX(-4px); }
+  50%{ transform: translateX(4px); }
+  75%{ transform: translateX(-2px); }
   100%{ transform: translateX(0); }
 }
-
 .footer{ margin-top: 12px; }
 .tiny{ margin:0; color: var(--muted); font-size: 12px; }
 kbd{

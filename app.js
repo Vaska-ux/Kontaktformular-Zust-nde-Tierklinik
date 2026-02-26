@@ -17,7 +17,7 @@ function setStatus(type, text, shake = false){
 function setLoading(on){
   sendBtn.disabled = on;
   sendBtn.classList.toggle("is-loading", on);
-  sendBtn.querySelector(".btn__label").textContent = on ? "Senden…" : "Senden";
+  sendBtn.querySelector(".btn__label").textContent = on ? "Wird gesendet…" : "Senden";
 }
 
 function validate(){
@@ -25,9 +25,9 @@ function validate(){
   const email = document.getElementById("email").value.trim();
   const msg = document.getElementById("msg").value.trim();
 
-  if(!name) return { ok:false, msg:"Name fehlt." };
-  if(!email || !email.includes("@")) return { ok:false, msg:"E-Mail ist ungültig." };
-  if(msg.length < 10) return { ok:false, msg:"Nachricht ist zu kurz (min. 10 Zeichen)." };
+  if(!name) return { ok:false, msg:"Bitte gib deinen Namen ein." };
+if(!email || !email.includes("@")) return { ok:false, msg:"Bitte gib eine gültige E-Mail-Adresse ein." };
+if(msg.length < 10) return { ok:false, msg:"Deine Nachricht ist zu kurz, mindestens 10 Zeichen bitte." };
   return { ok:true, msg:"Sieht gut aus." };
 }
 
@@ -56,10 +56,10 @@ form.addEventListener("submit", (e) => {
       const ok = Math.random() < 0.8;
 
       if (ok) {
-        setStatus("ok", "✅ Gesendet. Danke!");
+       setStatus("ok", "✅ Deine Nachricht wurde erfolgreich gesendet. Vielen Dank!");
         form.reset();
       } else {
-        setStatus("bad", "⚠️ Serverfehler (Simulation!). Bitte später erneut versuchen.", true);
+       setStatus("bad", "⚠️ Leider gibt es ein Problem mit dem Server. Versuch es bitte später noch einmal.", true);
       }
 
       setLoading(false);
